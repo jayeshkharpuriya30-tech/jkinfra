@@ -6,41 +6,48 @@ export const TestimonialsSection = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
 
   return (
-    <section data-testid="testimonials-section" className="py-20 md:py-32 bg-[#F8FAFC]">
+    <section data-testid="testimonials-section" className="py-24 md:py-32 bg-[#0A2647] relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent" />
+      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <p className="text-[#F4D03F] font-semibold tracking-[0.3em] uppercase text-sm mb-4">
-            What Clients Say
-          </p>
+          <div className="inline-flex items-center gap-3 justify-center mb-6">
+            <div className="w-12 h-[2px] bg-[#D4AF37]" />
+            <span className="text-[#D4AF37] font-semibold tracking-[0.3em] uppercase text-sm">
+              Client Feedback
+            </span>
+            <div className="w-12 h-[2px] bg-[#D4AF37]" />
+          </div>
+          
           <h2 
-            className="text-4xl md:text-5xl font-bold text-[#0A2647] uppercase tracking-tight"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white uppercase tracking-tight"
             style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
           >
-            Testimonials
+            What Our <span className="text-[#D4AF37]">Clients Say</span>
           </h2>
         </div>
 
-        <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {TESTIMONIALS.map((testimonial, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white p-8 border border-gray-100 hover:shadow-xl transition-shadow relative"
+              className="premium-card p-8 relative"
               data-testid={`testimonial-card-${index}`}
             >
               <span 
-                className="absolute top-2 left-6 text-[120px] leading-none text-[#F4D03F] opacity-10 font-serif"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+                className="absolute top-4 left-6 text-7xl text-[#D4AF37] opacity-20 font-serif"
               >
                 "
               </span>
+              
               <div className="flex mb-4 relative z-10">
                 {Array.from({ length: testimonial.rating }).map((_, i) => (
                   <svg
                     key={i}
-                    className="w-5 h-5 text-[#F4D03F]"
+                    className="w-5 h-5 text-[#D4AF37]"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -48,10 +55,12 @@ export const TestimonialsSection = () => {
                   </svg>
                 ))}
               </div>
-              <p className="text-gray-600 mb-6 italic relative z-10">"{testimonial.text}"</p>
-              <div className="border-t border-gray-100 pt-4 relative z-10">
-                <p className="font-bold text-[#0A2647]">{testimonial.name}</p>
-                <p className="text-gray-500 text-sm">{testimonial.role}</p>
+              
+              <p className="text-white/70 mb-6 relative z-10 leading-relaxed">"{testimonial.text}"</p>
+              
+              <div className="border-t border-white/10 pt-4 relative z-10">
+                <p className="font-bold text-white">{testimonial.name}</p>
+                <p className="text-[#D4AF37] text-sm">{testimonial.role}</p>
               </div>
             </motion.div>
           ))}
