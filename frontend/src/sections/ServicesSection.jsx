@@ -57,56 +57,62 @@ export const ServicesSection = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
   return (
-    <section id="services" data-testid="services-section" className="py-20 md:py-32 bg-white">
+    <section id="services" data-testid="services-section" className="py-24 md:py-32 bg-[#0d3259] relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent" />
+      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <p className="text-[#F4D03F] font-semibold tracking-[0.3em] uppercase text-sm mb-4">
-            What We Offer
-          </p>
+          <div className="inline-flex items-center gap-3 justify-center mb-6">
+            <div className="w-12 h-[2px] bg-[#D4AF37]" />
+            <span className="text-[#D4AF37] font-semibold tracking-[0.3em] uppercase text-sm">
+              What We Offer
+            </span>
+            <div className="w-12 h-[2px] bg-[#D4AF37]" />
+          </div>
+          
           <h2 
-            className="text-4xl md:text-5xl font-bold text-[#0A2647] uppercase tracking-tight"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white uppercase tracking-tight"
             style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
           >
-            Our Services
+            Our <span className="text-[#D4AF37]">Services</span>
           </h2>
         </div>
 
-        <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <motion.div
               key={service.title}
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white border border-gray-100 p-8 hover:shadow-xl transition-all group relative overflow-hidden"
+              className="premium-card p-8 group"
               data-testid={`service-card-${index}`}
             >
-              <div className="absolute left-0 top-0 w-1 h-0 bg-[#F4D03F] group-hover:h-full transition-all duration-300" />
-              <div className="w-14 h-14 bg-[#0A2647] flex items-center justify-center mb-6 group-hover:bg-[#F4D03F] transition-colors">
-                <ServiceIcon iconName={service.icon} className="text-[#F4D03F] group-hover:text-[#0A2647] transition-colors" />
+              <div className="w-14 h-14 bg-[#D4AF37] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <ServiceIcon iconName={service.icon} className="text-[#0A2647]" />
               </div>
               <h3 
-                className="text-xl font-bold text-[#0A2647] uppercase tracking-wide mb-3"
+                className="text-xl font-bold text-white uppercase tracking-wide mb-3"
                 style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
               >
                 {service.title}
               </h3>
-              <p className="text-gray-600 mb-4">{service.description}</p>
+              <p className="text-white/60 mb-5 text-sm">{service.description}</p>
               <ul className="space-y-2">
-                <li className="flex items-center text-gray-500 text-sm">
-                  <Check className="text-[#F4D03F] mr-2 flex-shrink-0" size={16} />
+                <li className="flex items-center text-white/50 text-sm">
+                  <Check className="text-[#D4AF37] mr-2 flex-shrink-0" size={14} />
                   {service.points[0]}
                 </li>
-                <li className="flex items-center text-gray-500 text-sm">
-                  <Check className="text-[#F4D03F] mr-2 flex-shrink-0" size={16} />
+                <li className="flex items-center text-white/50 text-sm">
+                  <Check className="text-[#D4AF37] mr-2 flex-shrink-0" size={14} />
                   {service.points[1]}
                 </li>
-                <li className="flex items-center text-gray-500 text-sm">
-                  <Check className="text-[#F4D03F] mr-2 flex-shrink-0" size={16} />
+                <li className="flex items-center text-white/50 text-sm">
+                  <Check className="text-[#D4AF37] mr-2 flex-shrink-0" size={14} />
                   {service.points[2]}
                 </li>
-                <li className="flex items-center text-gray-500 text-sm">
-                  <Check className="text-[#F4D03F] mr-2 flex-shrink-0" size={16} />
+                <li className="flex items-center text-white/50 text-sm">
+                  <Check className="text-[#D4AF37] mr-2 flex-shrink-0" size={14} />
                   {service.points[3]}
                 </li>
               </ul>
