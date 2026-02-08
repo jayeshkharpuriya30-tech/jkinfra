@@ -96,8 +96,7 @@ export const Footer = () => {
                   <Phone className="text-[#D4AF37]" size={18} />
                 </div>
                 <div>
-                  <p className="text-white/60 text-sm">+91 98765 43210</p>
-                  <p className="text-white/60 text-sm">+91 98765 43211</p>
+                  <p className="text-white/60 text-sm">+91 93243 89304</p>
                 </div>
               </li>
               <li className="flex items-start space-x-3">
