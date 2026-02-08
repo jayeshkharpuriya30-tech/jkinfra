@@ -4,6 +4,8 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NAV_LINKS } from "@/data/constants";
 
+const LOGO_URL = "https://customer-assets.emergentagent.com/job_infrabuilders/artifacts/oxcehhtx_JK_infra_Logo_4-removebg-preview.png";
+
 export const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -27,8 +29,10 @@ export const Navigation = () => {
   return (
     <nav
       data-testid="main-navigation"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-white shadow-md py-3" : "bg-transparent py-5"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled 
+          ? "bg-white/95 backdrop-blur-md shadow-lg py-2" 
+          : "bg-gradient-to-b from-black/50 to-transparent py-4"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -36,32 +40,34 @@ export const Navigation = () => {
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); scrollToSection("home"); }}
-            className="flex items-center space-x-2"
+            className="flex items-center"
             data-testid="nav-logo"
           >
-            <div className={`font-bold text-2xl md:text-3xl tracking-tight ${isScrolled ? "text-[#0A2647]" : "text-white"}`} style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-              <span className="font-extrabold">JK</span>
-              <span className="text-[#F4D03F]"> INFRA</span>
-            </div>
+            <img 
+              src={LOGO_URL} 
+              alt="JK Infra Logo" 
+              className={`transition-all duration-300 ${isScrolled ? "h-12 md:h-14" : "h-14 md:h-16"}`}
+            />
           </a>
 
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-10">
             {NAV_LINKS.map((link) => (
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
                 data-testid={`nav-link-${link.id}`}
-                className={`font-medium text-sm tracking-wider uppercase transition-colors hover:text-[#F4D03F] ${
+                className={`relative font-medium text-sm tracking-wider uppercase transition-all duration-300 group ${
                   isScrolled ? "text-[#0A2647]" : "text-white"
                 }`}
               >
                 {link.label}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#D4AF37] group-hover:w-full transition-all duration-300" />
               </button>
             ))}
             <Button
               onClick={() => scrollToSection("contact")}
               data-testid="nav-cta-button"
-              className="bg-[#F4D03F] text-[#0A2647] hover:bg-[#e5c23a] rounded-none uppercase tracking-widest font-bold px-6 py-2"
+              className="bg-gradient-to-r from-[#D4AF37] to-[#B8960C] text-[#0A2647] hover:from-[#E5C23A] hover:to-[#D4AF37] rounded-none uppercase tracking-widest font-bold px-8 py-3 shadow-lg hover:shadow-xl transition-all duration-300 border border-[#D4AF37]/30"
             >
               Get Quote
             </Button>
@@ -98,7 +104,7 @@ export const Navigation = () => {
               ))}
               <Button
                 onClick={() => scrollToSection("contact")}
-                className="w-full bg-[#F4D03F] text-[#0A2647] hover:bg-[#e5c23a] rounded-none uppercase tracking-widest font-bold"
+                className="w-full bg-gradient-to-r from-[#D4AF37] to-[#B8960C] text-[#0A2647] hover:from-[#E5C23A] hover:to-[#D4AF37] rounded-none uppercase tracking-widest font-bold"
               >
                 Get Quote
               </Button>
