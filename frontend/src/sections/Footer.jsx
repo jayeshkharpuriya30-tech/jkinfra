@@ -89,7 +89,7 @@ export const Footer = () => {
                 <div className="w-10 h-10 bg-[#D4AF37]/20 flex items-center justify-center flex-shrink-0">
                   <MapPin className="text-[#D4AF37]" size={18} />
                 </div>
-                <span className="text-white/60 text-sm">123 Construction Avenue, Mumbai, Maharashtra 400001</span>
+                <span className="text-white/60 text-sm">Navi Mumbai, Maharashtra</span>
               </li>
               <li className="flex items-start space-x-3">
                 <div className="w-10 h-10 bg-[#D4AF37]/20 flex items-center justify-center flex-shrink-0">
